@@ -1,0 +1,242 @@
+/* --- Preloader Animation Styles --- */
+
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-color);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.8s cubic-bezier(0.86, 0, 0.07, 1), opacity 0.8s ease;
+}
+
+.preloader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Glitch Text Effect */
+.glitch-text {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    color: var(--text-main);
+    position: relative;
+    letter-spacing: 5px;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-text::before {
+    left: 3px;
+    text-shadow: -2px 0 var(--accent-1);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -3px;
+    text-shadow: -2px 0 var(--accent-2);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(13px, 9999px, 83px, 0);
+    }
+
+    5% {
+        clip: rect(69px, 9999px, 13px, 0);
+    }
+
+    10% {
+        clip: rect(27px, 9999px, 3px, 0);
+    }
+
+    15% {
+        clip: rect(75px, 9999px, 80px, 0);
+    }
+
+    20% {
+        clip: rect(4px, 9999px, 47px, 0);
+    }
+
+    25% {
+        clip: rect(98px, 9999px, 10px, 0);
+    }
+
+    30% {
+        clip: rect(63px, 9999px, 32px, 0);
+    }
+
+    35% {
+        clip: rect(31px, 9999px, 78px, 0);
+    }
+
+    40% {
+        clip: rect(51px, 9999px, 54px, 0);
+    }
+
+    45% {
+        clip: rect(17px, 9999px, 45px, 0);
+    }
+
+    50% {
+        clip: rect(84px, 9999px, 33px, 0);
+    }
+
+    55% {
+        clip: rect(1px, 9999px, 60px, 0);
+    }
+
+    60% {
+        clip: rect(40px, 9999px, 63px, 0);
+    }
+
+    65% {
+        clip: rect(60px, 9999px, 77px, 0);
+    }
+
+    70% {
+        clip: rect(21px, 9999px, 18px, 0);
+    }
+
+    75% {
+        clip: rect(42px, 9999px, 20px, 0);
+    }
+
+    80% {
+        clip: rect(92px, 9999px, 14px, 0);
+    }
+
+    85% {
+        clip: rect(3px, 9999px, 82px, 0);
+    }
+
+    90% {
+        clip: rect(76px, 9999px, 54px, 0);
+    }
+
+    95% {
+        clip: rect(24px, 9999px, 25px, 0);
+    }
+
+    100% {
+        clip: rect(89px, 9999px, 11px, 0);
+    }
+}
+
+/* Loading Bar */
+.loading-bar-container {
+    width: 250px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    border-radius: 4px;
+    animation: loading 2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes loading {
+    0% {
+        width: 0%;
+    }
+
+    40% {
+        width: 40%;
+    }
+
+    70% {
+        width: 80%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+/* Hide preloader utility */
+.preloader-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Hero elements starting state for entrance animation */
+body.loading {
+    overflow: hidden;
+}
+
+body.loading .hero-title,
+body.loading .hero-content p,
+body.loading .hero-btns,
+body.loading .floating-shoe {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Entrance Animations triggers */
+body.loaded .hero-title,
+body.loaded .hero-content p,
+body.loaded .hero-btns,
+body.loaded .floating-shoe {
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.loaded .hero-title:nth-child(1) {
+    transition-delay: 0.2s;
+}
+
+body.loaded .hero-title:nth-child(2) {
+    transition-delay: 0.4s;
+}
+
+body.loaded .hero-content p {
+    transition-delay: 0.6s;
+}
+
+body.loaded .hero-btns {
+    transition-delay: 0.8s;
+}
+
+body.loaded .floating-shoe {
+    transition-delay: 1.0s;
+    animation: entrance-float 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.0s forwards, float 6s ease-in-out 2.5s infinite;
+}
+
+@keyframes entrance-float {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) rotate(-5deg) scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(-15deg) scale(1);
+    }
+}

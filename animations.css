@@ -1,0 +1,190 @@
+/* --- Extreme Animations & Effects --- */
+
+/* 1. Glitch On Hover Effect */
+.glitch-hover {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-hover::before,
+.glitch-hover::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.glitch-hover:hover::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--accent-1);
+    animation: glitch-hover-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+    opacity: 1;
+}
+
+.glitch-hover:hover::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--accent-2);
+    animation: glitch-hover-anim-2 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite reverse;
+    opacity: 1;
+    z-index: -1;
+}
+
+@keyframes glitch-hover-anim {
+    0% {
+        clip-path: inset(20% 0 80% 0);
+    }
+
+    20% {
+        clip-path: inset(60% 0 10% 0);
+    }
+
+    40% {
+        clip-path: inset(40% 0 50% 0);
+    }
+
+    60% {
+        clip-path: inset(80% 0 5% 0);
+    }
+
+    80% {
+        clip-path: inset(10% 0 70% 0);
+    }
+
+    100% {
+        clip-path: inset(30% 0 50% 0);
+    }
+}
+
+@keyframes glitch-hover-anim-2 {
+    0% {
+        clip-path: inset(10% 0 60% 0);
+    }
+
+    20% {
+        clip-path: inset(30% 0 20% 0);
+    }
+
+    40% {
+        clip-path: inset(70% 0 10% 0);
+    }
+
+    60% {
+        clip-path: inset(20% 0 50% 0);
+    }
+
+    80% {
+        clip-path: inset(90% 0 5% 0);
+    }
+
+    100% {
+        clip-path: inset(40% 0 30% 0);
+    }
+}
+
+/* 2. Magnetic Button Wrap */
+.magnetic-wrap {
+    display: inline-block;
+    position: relative;
+    padding: 1rem;
+    /* Hit area buffer */
+    margin: -1rem;
+    z-index: 10;
+}
+
+.magnetic-btn {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background 0.3s ease;
+    pointer-events: none;
+    /* Let parent handle hover */
+}
+
+/* 3. Glowing Background Particles Overlay */
+#particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    /* Behind everything */
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(0, 255, 102, 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(4px);
+    animation: particle-float linear infinite;
+}
+
+@keyframes particle-float {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-20vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* 4. Staggered Grid Entry (Scroll Triggered) */
+.product-card.scroll-hidden {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.product-card.scroll-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* 5. Custom Video Container CSS */
+.hero-video-wrapper {
+    position: relative;
+    width: 140%;
+    max-width: 900px;
+    margin-left: -10%;
+    z-index: 5;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 40px 60px rgba(0, 255, 102, 0.15);
+    border: 1px solid var(--border-color);
+}
+
+.hero-video-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 1);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hero-video-wrapper video {
+    width: 100%;
+    display: block;
+    filter: brightness(0.8) contrast(1.2);
+    /* For demo, we are going to style it to look cool even without a valid src */
+    background: linear-gradient(45deg, #050505, #111);
+    min-height: 400px;
+}
